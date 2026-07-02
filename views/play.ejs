@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'God Mode Engine' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-initial-mode="play">
+    <canvas id="game-canvas"></canvas>
+    <div id="ui-layer">
+        <div id="notification-banner" class="glass-panel hidden">
+            <span id="notification-text">Item coletado!</span>
+        </div>
+        <button id="mode-toggle" class="interactive glass-btn">MODO: JOGAR</button>
+        <div id="player-hud" class="glass-panel hidden">
+            <div class="status-bar">
+                <span>Vontade: <span id="hud-will-val">100</span></span>
+                <div class="progress-bar"><div id="hud-will-fill" class="fill player-will"></div></div>
+            </div>
+            <div class="inventory">
+                <span>Itens-Chave:</span> <span id="hud-keys">0</span>
+            </div>
+        </div>
+        <div id="dialog-box" class="interactive glass-panel hidden">
+            <h3 id="dialog-name">NPC Name</h3>
+            <p id="dialog-text">Olá, aventureiro. O que busca por aqui?</p>
+            <span class="dialog-hint">Pressione [ESPAÇO] ou clique para continuar...</span>
+        </div>
+        <div id="combat-ui" class="interactive glass-panel hidden">
+            <div class="combat-header"><h2>Duelo de Vontades</h2></div>
+            <div class="combat-arenas">
+                <div class="combat-side">
+                    <h3>Você</h3>
+                    <div class="status-bar">
+                        <span>Vontade: <span id="combat-player-will">100</span></span>
+                        <div class="progress-bar"><div id="combat-player-fill" class="fill player-will"></div></div>
+                    </div>
+                </div>
+                <div id="combat-log" class="glass-panel-inner">Um inimigo bloqueia seu caminho...</div>
+                <div class="combat-side right-align">
+                    <h3 id="combat-enemy-name">Inimigo</h3>
+                    <div class="status-bar">
+                        <span>Tese: <span id="combat-enemy-hp">50</span></span>
+                        <div class="progress-bar"><div id="combat-enemy-fill" class="fill enemy-hp"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="combat-actions">
+                <button class="glass-btn action-btn" data-action="escutar">Escutar (Defesa)</button>
+                <button class="glass-btn action-btn" data-action="questionar">Questionar (Tático)</button>
+                <button class="glass-btn action-btn" data-action="reenquadrar">Reenquadrar (Controle)</button>
+                <button class="glass-btn action-btn" data-action="afirmar">Afirmar (Ataque)</button>
+            </div>
+        </div>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

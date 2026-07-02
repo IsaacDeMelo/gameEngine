@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God Mode Engine</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="ui-layer">
+
+        <div id="notification-banner" class="glass-panel hidden">
+            <span id="notification-text">Item coletado!</span>
+        </div>
+
+        <button id="mode-toggle" class="interactive glass-btn">MODO: JOGAR</button>
+
+        <div id="controls-help" class="interactive glass-panel">
+            WASD: mover · Espaço: interagir<br>
+            Build: clicar p/ colocar · arrastar p/ mover/redimensionar
+        </div>
+
+        <div id="player-hud" class="glass-panel hidden">
+            <div class="status-bar">
+                <span>Vontade: <span id="hud-will-val">100</span></span>
+                <div class="progress-bar"><div id="hud-will-fill" class="fill player-will"></div></div>
+            </div>
+            <div class="inventory">
+                <span>Itens-Chave:</span> <span id="hud-keys">0</span>
+            </div>
+        </div>
+
+        <div id="dialog-box" class="interactive glass-panel hidden">
+            <h3 id="dialog-name">NPC</h3>
+            <p id="dialog-text">...</p>
+            <div id="dialog-responses"></div>
+        </div>
+
+        <div id="combat-ui" class="interactive glass-panel hidden">
+            <div class="combat-header"><h2>Duelo de Vontades</h2></div>
+            <div class="combat-arenas">
+                <div class="combat-side">
+                    <h3>Você</h3>
+                    <div class="status-bar">
+                        <span>Vontade: <span id="combat-player-will">100</span></span>
+                        <div class="progress-bar"><div id="combat-player-fill" class="fill player-will"></div></div>
+                    </div>
+                </div>
+                <div id="combat-log" class="glass-panel-inner">Um inimigo bloqueia seu caminho...</div>
+                <div class="combat-side right-align">
+                    <h3 id="combat-enemy-name">Inimigo</h3>
+                    <div class="status-bar">
+                        <span>Tese: <span id="combat-enemy-hp">50</span></span>
+                        <div class="progress-bar"><div id="combat-enemy-fill" class="fill enemy-hp"></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="combat-actions">
+                <button class="glass-btn action-btn" data-action="escutar">Escutar (Defesa)</button>
+                <button class="glass-btn action-btn" data-action="questionar">Questionar (Tático)</button>
+                <button class="glass-btn action-btn" data-action="reenquadrar">Reenquadrar (Controle)</button>
+                <button class="glass-btn action-btn" data-action="afirmar">Afirmar (Ataque)</button>
+            </div>
+        </div>
+
+        <div id="build-dock" class="interactive glass-panel hidden">
+            <button class="tool-btn active" data-tool="select">👆 Selecionar</button>
+            <button class="tool-btn" data-tool="barrier">🧱 Barreira</button>
+            <button class="tool-btn" data-tool="portal">🚪 Portal</button>
+            <button class="tool-btn" data-tool="npc">🗣️ NPC</button>
+            <button class="tool-btn" data-tool="enemy">⚔️ Inimigo</button>
+            <button class="tool-btn" data-tool="keyItem">🔑 Item</button>
+            <button class="tool-btn" data-tool="decoration">🖼️ Decor</button>
+            <button class="tool-btn" data-tool="erase">🗑️ Apagar</button>
+            <div class="divider"></div>
+            <button id="btn-sprite-editor" class="glass-btn">🎨 Sprites</button>
+            <button id="btn-save-project" class="glass-btn save-btn">💾 Salvar</button>
+        </div>
+
+        <div id="sprite-picker" class="interactive glass-panel hidden">
+            <div class="picker-header">
+                <span>Escolha um sprite:</span>
+                <span id="picker-selected-name" style="color:var(--accent);font-weight:bold;">nenhum</span>
+            </div>
+            <div id="sprite-picker-list" class="picker-list"></div>
+        </div>
+
+        <div id="properties-panel" class="interactive glass-panel hidden">
+            <h3>Propriedades</h3>
+            <div id="props-content"></div>
+        </div>
+
+        <div id="sprite-editor-modal" class="interactive glass-panel hidden">
+            <div class="modal-header">
+                <h2>Gerenciador de Sprites</h2>
+                <button id="close-sprite-editor" class="glass-btn">X</button>
+            </div>
+            <div class="modal-body">
+                <div id="se-upload-section">
+                    <div class="upload-section">
+                        <label>ID do Sprite:</label>
+                        <input type="text" id="sprite-id" placeholder="ex: hero" class="glass-input">
+                        <label>Arquivo de Imagem (spritesheet):</label>
+                        <input type="file" id="sprite-upload" accept="image/png,image/jpeg,image/gif,image/webp" class="glass-input">
+                    </div>
+                    <div class="sprite-config">
+                        <label>Colunas: <input type="number" id="sprite-cols" value="4" class="glass-input short"></label>
+                        <label>Linhas: <input type="number" id="sprite-rows" value="4" class="glass-input short"></label>
+                        <label>Frame W: <input type="number" id="sprite-fw" value="32" class="glass-input short"></label>
+                        <label>Frame H: <input type="number" id="sprite-fh" value="48" class="glass-input short"></label>
+                        <button id="btn-add-sprite" class="glass-btn">Adicionar Sprite</button>
+                    </div>
+                    <div class="sprite-list" id="sprite-list"></div>
+                </div>
+
+                <div id="se-editor" class="hidden">
+                    <h3 id="se-editor-head" style="margin-bottom:10px">✎ Editor de Animações</h3>
+                    <div style="display:flex;gap:15px;flex-wrap:wrap">
+                        <div>
+                            <canvas id="se-canvas" style="border:1px solid var(--glass-border);border-radius:6px;cursor:pointer"></canvas>
+                            <div style="font-size:11px;opacity:0.6;margin-top:4px">Clique nos frames para adicionar/remover</div>
+                        </div>
+                        <div style="flex:1;min-width:250px">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                                <b>Animações</b>
+                                <button id="se-add-anim" class="glass-btn small">+ Nova</button>
+                            </div>
+                            <div id="se-anim-list" class="se-anim-list"></div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+                        <button id="se-save" class="glass-btn save-btn">Salvar Animações</button>
+                        <button id="se-cancel" class="glass-btn">Voltar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="dialog-editor-modal" class="interactive glass-panel hidden">
+            <div class="modal-header">
+                <h2>Editor de Árvore de Diálogo</h2>
+                <button id="close-dialog-editor" class="glass-btn">X</button>
+            </div>
+            <div class="modal-body" id="dialog-editor-content"></div>
+        </div>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

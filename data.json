@@ -1,0 +1,76 @@
+{
+  "currentMapId": "main",
+  "player": {
+    "x": 400,
+    "y": 300,
+    "w": 32,
+    "h": 48,
+    "will": 100,
+    "maxWill": 100,
+    "speed": 200,
+    "spriteId": null,
+    "direction": "down"
+  },
+  "inventory": {
+    "keyItems": []
+  },
+  "sprites": {},
+  "maps": [
+    {
+      "id": "main",
+      "name": "Mundo Principal",
+      "width": 2560,
+      "height": 1440,
+      "backgroundColor": "#2d3436",
+      "entities": [
+        {
+          "id": "npc_exemplo",
+          "type": "npc",
+          "x": 600,
+          "y": 400,
+          "w": 32,
+          "h": 48,
+          "spriteId": null,
+          "name": "João",
+          "behavior": "wander",
+          "dialog": "Olá!",
+          "dialogTree": {
+            "startId": "saudacao",
+            "nodes": {
+              "saudacao": {
+                "text": "Olá, viajante! O que te traz aqui?",
+                "responses": [
+                  { "text": "Quem é você?", "nextId": "quem" },
+                  { "text": "Preciso de ajuda", "nextId": "ajuda" },
+                  { "text": "Tchau!", "nextId": "tchau" }
+                ]
+              },
+              "quem": {
+                "text": "Sou João, o guardião deste lugar.",
+                "responses": [
+                  { "text": "Interessante...", "nextId": "saudacao" },
+                  { "text": "Tchau!", "nextId": "tchau" }
+                ]
+              },
+              "ajuda": {
+                "text": "Preciso que encontre um item sagrado. Aceita?",
+                "responses": [
+                  { "text": "Aceito!", "nextId": "aceito" },
+                  { "text": "Não agora", "nextId": "saudacao" }
+                ]
+              },
+              "aceito": {
+                "text": "Ótimo! Vá em frente e boa sorte!",
+                "responses": []
+              },
+              "tchau": {
+                "text": "Até mais, aventureiro!",
+                "responses": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

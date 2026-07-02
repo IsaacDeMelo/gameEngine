@@ -1,0 +1,18 @@
+{
+  "name": "jg",
+  "version": "1.0.0",
+  "description": "Jogo criado à mão sem ajuda de extensões",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node --check routes/main.js && node --check routes/api.js && node --check lib/project-store.js && node --check public/js/app.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1"
+  }
+}
